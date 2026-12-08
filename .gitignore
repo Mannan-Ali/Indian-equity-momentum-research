@@ -29,3 +29,7 @@ momentum_strategy/resultFiles/
 .DS_Store
 Thumbs.db
 .github/modernize/
+
+# Local Data Fetchers (excluded from public repo)
+fetch_index_prices.py
+fetch_stock_prices.py

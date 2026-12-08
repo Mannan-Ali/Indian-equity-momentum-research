@@ -19,8 +19,6 @@ This project evaluates whether systematic price momentum performs better in Larg
 .
 ├── db_setup.py                         # MySQL schema initialization (constituents, indices, stock prices)
 ├── ingest_constituents.py              # SCD Type 2 loader for semi-annual AMFI classification files
-├── fetch_index_prices.py               # NSE daily archive backfill for benchmark indices
-├── fetch_stock_prices.py               # Corporate-action adjusted OHLCV fetcher mapped by ISIN
 ├── requirements.txt                    # Python dependencies
 ├── .env.example                        # Environment variable template
 └── momentum_strategy/
@@ -44,13 +42,12 @@ This project evaluates whether systematic price momentum performs better in Larg
    cp .env.example .env
    ```
 
-3. **Initialize MySQL database & ingest data:**
+3. **Initialize MySQL database & load constituents:**
    ```bash
    python db_setup.py
    python ingest_constituents.py
-   python fetch_index_prices.py --start 2018-01-01 --end 2026-11-10
-   python fetch_stock_prices.py --start 2018-01-01 --end 2026-11-10
    ```
+   Historical daily benchmark index closes (NSE archives) and corporate-action adjusted stock OHLCV prices (Yahoo Finance, mapped by ISIN) are pre-fetched and stored in the MySQL tables created by `db_setup.py` (`2018-01-01` to `2026-11-10`).
 
 ## Running the Backtest
 
@@ -68,11 +65,11 @@ python momentum_strategy/verify_and_generate_metrics.py
 
 | Metric | Large Cap (Nifty 100) | Mid Cap (Midcap 150) | Small Cap (Smallcap 250) |
 | :--- | :---: | :---: | :---: |
-| **Strategy CAGR** | 11.09% | 16.23% | 17.23% |
+| **Strategy CAGR** | 11.08% | 16.22% | 17.22% |
 | **Annualized Volatility** | 12.71% | 15.94% | 18.65% |
 | **Sharpe Ratio ($R_f = 6\%$)** | 0.40 | 0.64 | 0.60 |
 | **Sortino Ratio ($R_f = 6\%$)** | 0.56 | 0.88 | 0.80 |
 | **Max Drawdown** | -15.63% | -23.97% | -28.12% |
-| **Rolling 3-Year Mean Return** | 12.70% | 18.59% | 16.16% |
+| **Rolling 3-Year Mean Return** | 12.70% | 18.60% | 16.20% |
 
 Mid Cap achieved the highest risk-adjusted returns (Sharpe `0.64`, Sortino `0.88`) and strongest multi-year rolling consistency while avoiding the severe drawdowns and higher execution friction observed in Small Caps.
