@@ -1,0 +1,31 @@
+# Environment & Secrets
+.env
+.env.*
+!.env.example
+
+# Python Cache & Virtual Environments
+__pycache__/
+*.py[cod]
+*$py.class
+.venv/
+venv/
+env/
+.pytest_cache/
+
+# Generated Outputs, Results & Logs
+momentum_strategy/resultFiles/
+*.csv
+*.xlsx
+*.xls
+*.txt
+!requirements.txt
+*.log
+*.pdf
+*.png
+
+# Local IDE / Tooling Artifacts
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db
+.github/modernize/
