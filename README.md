@@ -80,5 +80,3 @@ Mid Cap achieved the highest risk-adjusted returns (Sharpe `0.64`, Sortino `0.88
 ### 200-Day SMA Regime Shield
 ![200 SMA Regime Shield](momentum_strategy/resFiles%28img%29/Figure3_Regime_Filter_200SMA_Shield.png)
 
-### Trade PnL Distribution
-![Trade PnL Distribution](momentum_strategy/resFiles%28img%29/Figure4_Trade_PnL_Distribution.png)
