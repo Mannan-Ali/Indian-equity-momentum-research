@@ -26,7 +26,7 @@ This project evaluates whether systematic price momentum performs better in Larg
     ├── systematic_momentum_strategy.py # Cross-sectional momentum ranking, vol weighting & regime rules
     ├── portfolio_simulator.py          # Chronological portfolio accounting, cash & trade execution engine
     ├── run_momentum_study.py           # CLI runner for single or multi-universe backtests
-    └── verify_and_generate_metrics.py  # Performance, drawdown & rolling horizon metric summary generator
+    └── resFiles(img)/                  # Generated performance, drawdown, regime & trade distribution plots
 ```
 
 ## Setup
@@ -56,11 +56,6 @@ Run all three universes sequentially:
 python momentum_strategy/run_momentum_study.py --universe all --start 2021-01-01 --end 2026-11-10 --capital 500000
 ```
 
-Compute performance, downside risk, and rolling 1Y/3Y/5Y metrics from exported results:
-```bash
-python momentum_strategy/verify_and_generate_metrics.py
-```
-
 ## Empirical Summary (2021–2026)
 
 | Metric | Large Cap (Nifty 100) | Mid Cap (Midcap 150) | Small Cap (Smallcap 250) |
@@ -73,3 +68,17 @@ python momentum_strategy/verify_and_generate_metrics.py
 | **Rolling 3-Year Mean Return** | 12.70% | 18.60% | 16.20% |
 
 Mid Cap achieved the highest risk-adjusted returns (Sharpe `0.64`, Sortino `0.88`) and strongest multi-year rolling consistency while avoiding the severe drawdowns and higher execution friction observed in Small Caps.
+
+## Key Visuals
+
+### Cumulative Wealth (Base = ₹100)
+![Cumulative Wealth](momentum_strategy/resFiles%28img%29/Figure1_Cumulative_Wealth_Base100.png)
+
+### Underwater Drawdown Profile
+![Drawdown Profile](momentum_strategy/resFiles%28img%29/Figure2_Underwater_Drawdown_Profile.png)
+
+### 200-Day SMA Regime Shield
+![200 SMA Regime Shield](momentum_strategy/resFiles%28img%29/Figure3_Regime_Filter_200SMA_Shield.png)
+
+### Trade PnL Distribution
+![Trade PnL Distribution](momentum_strategy/resFiles%28img%29/Figure4_Trade_PnL_Distribution.png)

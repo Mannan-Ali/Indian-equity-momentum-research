@@ -21,7 +21,6 @@ momentum_strategy/resultFiles/
 !requirements.txt
 *.log
 *.pdf
-*.png
 
 # Local IDE / Tooling Artifacts
 .vscode/
@@ -33,3 +32,4 @@ Thumbs.db
 # Local Data Fetchers (excluded from public repo)
 fetch_index_prices.py
 fetch_stock_prices.py
+momentum_strategy/metrics_verification.py
